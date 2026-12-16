@@ -23,6 +23,20 @@ Aplikasi client-server manajemen tiket event berbasis **Android (Kotlin)** yang 
 
 ---
 
+## Cara Membuka Aplikasi
+
+1. **Membuka Langsung dari Emulator / Perangkat Uji**:
+   * Pastikan emulator Android atau perangkat uji sudah menyala dan server lokal (Apache & MySQL) aktif.
+   * Buka **App Drawer** (laci aplikasi) dengan menggeser layar ke atas pada home screen emulator/perangkat.
+   * Cari ikon aplikasi **EventOrganizer** (atau nama aplikasi yang terpasang pada paket `com.pripayer.eventorganizer`) lalu ketuk ikonnya untuk membuka aplikasi.
+
+2. **Membuka & Menjalankan Ulang dari Android Studio**:
+   * Buka project di **Android Studio** dan tunggu proses **Gradle Sync** selesai.
+   * Pilih target perangkat (**Android Emulator** atau perangkat yang terhubung) pada bilah atas Android Studio.
+   * Klik tombol **Run** (`▶`) atau tekan `Shift + F10` untuk meng-compile dan membuka aplikasi secara otomatis.
+  
+---
+
 ## Struktur Database (`event_organizer`)
 
 Database `event_organizer` memiliki tabel `events`, `peserta`, dan `tiket`. Berikut struktur kolom tabel `tiket`:
