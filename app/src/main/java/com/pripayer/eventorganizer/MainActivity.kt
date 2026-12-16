@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupActions() {
         binding.btnCari.setOnClickListener {
             val query = binding.etSearch.text.toString().trim()
-            loadTiket(keyword = query)
+            loadTiket(keyword = query.ifEmpty { null })
         }
 
         binding.btnReset.setOnClickListener {
@@ -126,36 +126,64 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showTiketList(items: List<TiketItem>) {
+        adapter.updateData(items)
+        if (items.isEmpty()) {
+            binding.tvEmpty.visibility = View.VISIBLE
+            binding.rvTiket.visibility = View.GONE
+        } else {
+            binding.tvEmpty.visibility = View.GONE
+            binding.rvTiket.visibility = View.VISIBLE
+        }
+    }
+
     private fun loadTiket(keyword: String?) {
+        val cleanKeyword = keyword?.trim()?.takeIf { it.isNotEmpty() }
+        val idByQuery = cleanKeyword?.toIntOrNull()
+
         lifecycleScope.launch {
             binding.progressBar.visibility = View.VISIBLE
             binding.tvEmpty.visibility = View.GONE
             try {
-                val response = withContext(Dispatchers.IO) {
-                    if (keyword != null) {
-                        RetrofitClient.api.searchTiket(keyword)
-                    } else {
-                        RetrofitClient.api.getTiket()
+                if (idByQuery != null) {
+                    val response = withContext(Dispatchers.IO) {
+                        RetrofitClient.api.getTiketById(idByQuery)
                     }
-                }
 
-                if (response.isSuccessful && response.body()?.status == true) {
-                    val data = response.body()?.data.orEmpty()
-                    adapter.updateData(data)
-                    if (data.isEmpty()) {
-                        binding.tvEmpty.visibility = View.VISIBLE
-                        binding.rvTiket.visibility = View.GONE
+                    if (response.isSuccessful && response.body()?.status == true) {
+                        val detail = response.body()?.data
+                        showTiketList(detail?.let { listOf(it) } ?: emptyList())
+                    } else if (response.code() == 404) {
+                        showTiketList(emptyList())
                     } else {
-                        binding.tvEmpty.visibility = View.GONE
-                        binding.rvTiket.visibility = View.VISIBLE
+                        val errMsg = RetrofitClient.parseErrorMessage(response.errorBody()?.string())
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Gagal (${response.code()}): $errMsg",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
                 } else {
-                    val errMsg = RetrofitClient.parseErrorMessage(response.errorBody()?.string())
-                    Toast.makeText(
-                        this@MainActivity,
-                        "Gagal (${response.code()}): $errMsg",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    val response = withContext(Dispatchers.IO) {
+                        if (cleanKeyword != null) {
+                            RetrofitClient.api.searchTiket(cleanKeyword)
+                        } else {
+                            RetrofitClient.api.getTiket()
+                        }
+                    }
+
+                    if (response.isSuccessful && response.body()?.status == true) {
+                        showTiketList(response.body()?.data.orEmpty())
+                    } else if (response.code() == 404 && cleanKeyword != null) {
+                        showTiketList(emptyList())
+                    } else {
+                        val errMsg = RetrofitClient.parseErrorMessage(response.errorBody()?.string())
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Gagal (${response.code()}): $errMsg",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
             } catch (e: Exception) {
                 Toast.makeText(
