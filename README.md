@@ -1,4 +1,4 @@
-# EventOrganizer — Aplikasi Manajemen Tiket Event (UAS)
+# EventOrganizer - Aplikasi Manajemen Tiket Event (UAS)
 
 Aplikasi client-server manajemen tiket event berbasis **Android (Kotlin)** yang terhubung ke **REST API PHP & MySQL** (`event_organizer`). Project ini dikembangkan sebagai tugas akhir (UAS) dengan mengintegrasikan backend REST API yang telah disusun sebelumnya.
 
