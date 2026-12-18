@@ -55,7 +55,7 @@ class FormTiketActivity : AppCompatActivity() {
         val hargaText = binding.etHarga.text.toString().trim()
         val kuotaText = binding.etKuota.text.toString().trim()
 
-        // Validasi client sebelum request
+        // VALIDASI BIAR DAKKK LUPAAAA
         val eventId = eventIdText.toIntOrNull()
         if (eventIdText.isEmpty() || eventId == null || eventId <= 0) {
             binding.etEventId.error = "ID Event wajib berupa angka lebih dari 0"
@@ -64,7 +64,7 @@ class FormTiketActivity : AppCompatActivity() {
         }
 
         if (kategori.isEmpty()) {
-            binding.etKategori.error = "Kategori tiket wajib diisi"
+            binding.etKategori.error = "Kategori tiket wajib diisi bro"
             binding.etKategori.requestFocus()
             return
         }
@@ -78,7 +78,7 @@ class FormTiketActivity : AppCompatActivity() {
 
         val kuota = kuotaText.toIntOrNull()
         if (kuotaText.isEmpty() || kuota == null || kuota <= 0) {
-            binding.etKuota.error = "Kuota wajib berupa angka lebih dari 0"
+            binding.etKuota.error = "Kuota wajib berupa angka lebih dari 0 yaa"
             binding.etKuota.requestFocus()
             return
         }
