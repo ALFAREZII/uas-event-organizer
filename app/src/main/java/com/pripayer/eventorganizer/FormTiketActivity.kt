@@ -49,6 +49,8 @@ class FormTiketActivity : AppCompatActivity() {
         }
     }
 
+    //Tempet nambah tiket event. ID harus sesuai yang di PHPmyadmin
+    //[ Database: event_organizer -> Events ]
     private fun submitForm() {
         val eventIdText = binding.etEventId.text.toString().trim()
         val kategori = binding.etKategori.text.toString().trim()
@@ -56,6 +58,7 @@ class FormTiketActivity : AppCompatActivity() {
         val kuotaText = binding.etKuota.text.toString().trim()
 
         // VALIDASI BIAR DAKKK LUPAAAA
+        //narok anok anok pokok e
         val eventId = eventIdText.toIntOrNull()
         if (eventIdText.isEmpty() || eventId == null || eventId <= 0) {
             binding.etEventId.error = "ID Event wajib berupa angka lebih dari 0"
@@ -101,6 +104,7 @@ class FormTiketActivity : AppCompatActivity() {
                     }
                 }
 
+                    //Pesan  notif misal lah di tambah data tiket e
                 if (response.isSuccessful && response.body()?.status == true) {
                     val pesanSukses = if (mode == MODE_EDIT) {
                         response.body()?.message ?: "Data tiket berhasil diubah"

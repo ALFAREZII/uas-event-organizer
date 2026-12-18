@@ -40,3 +40,5 @@ class TiketAdapter(
         notifyDataSetChanged()
     }
 }
+
+//Tiket adapter cuman ngejalanin UI tombol" hapus edit kek lain pokok e
