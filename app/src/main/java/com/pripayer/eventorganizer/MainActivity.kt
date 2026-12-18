@@ -68,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    //bagian PUT dan DELETE (EDIT AND HAPUS)  supaya ku dak lupa tempat e
     private fun openEditForm(item: TiketItem) {
         val intent = Intent(this, FormTiketActivity::class.java).apply {
             putExtra(FormTiketActivity.EXTRA_MODE, FormTiketActivity.MODE_EDIT)
