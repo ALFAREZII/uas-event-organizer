@@ -22,7 +22,10 @@ class FormTiketActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFormTiketBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
 //EDITTTTTTT PART
+        //kerja edit part wowwww
+
         mode = intent.getStringExtra(EXTRA_MODE) ?: MODE_ADD
         if (mode == MODE_EDIT) {
             editId = intent.getIntExtra(EXTRA_ID, 0)
