@@ -103,9 +103,9 @@ class FormTiketActivity : AppCompatActivity() {
 
                 if (response.isSuccessful && response.body()?.status == true) {
                     val pesanSukses = if (mode == MODE_EDIT) {
-                        response.body()?.message ?: "(201) Data tiket berhasil diubah"
+                        response.body()?.message ?: "Data tiket berhasil diubah"
                     } else {
-                        response.body()?.message ?: "(201) Data tiket berhasil ditambahkan"
+                        response.body()?.message ?: "Data tiket berhasil ditambahkan"
                     }
                     Toast.makeText(this@FormTiketActivity, pesanSukses, Toast.LENGTH_SHORT).show()
                     setResult(RESULT_OK)
