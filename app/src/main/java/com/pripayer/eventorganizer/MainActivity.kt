@@ -40,6 +40,8 @@ class MainActivity : AppCompatActivity() {
         loadTiket(keyword = null)
     }
 
+    //Tempat Cek LIST dari Datbase TIket ID
+
     private fun setupRecyclerView() {
         adapter = TiketAdapter(
             items = emptyList(),
@@ -50,6 +52,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvTiket.layoutManager = LinearLayoutManager(this)
         binding.rvTiket.adapter = adapter
     }
+//
 
     private fun setupActions() {
         binding.btnCari.setOnClickListener {
